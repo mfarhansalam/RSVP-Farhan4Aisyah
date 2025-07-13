@@ -109,11 +109,12 @@ document.addEventListener("DOMContentLoaded", function () {
  *  Add to Calendar
   ======================================================= */
 const event = {
-    title: "Jemputan Kenduri Kahwin John & Sarah",
-    startDate: "99991231T033000Z", // YYYYMMDDTHHmmssZ (UTC)
-    endDate: "99991231T090000Z",
-    location: "10A Jalan Seri Ampang 2, Kampung Pisang, 47300 Subang, Selangor, Malaysia",
-    description: "Kami menjemput tuan/puan hadir ke majlis perkahwinan anakanda kami.",
+    title: "Majlis Perkahwinan Nuraisyah & Farhan",
+    startDate: "20250913T030000Z", // 11:00 AM Malaysia Time (GMT+8) = 03:00 UTC
+    endDate: "20250913T080000Z",   // 4:00 PM Malaysia Time = 08:00 UTC
+    location: "Dewan Banquet, Level 1, Menara Dewan Bahasa dan Pustaka",
+    description: "Kami menjemput Dato'/Datin/Tuan/Puan/Encik/Cik seisi keluarga hadir ke majlis perkahwinan puteri kami, Nuraisyah & Farhan pada 13 September 2025 bersamaan 20 Rabi'ul Awwal 1447H, jam 11:00 pagi hingga 4:00 petang.",
+    
 };
 
 // Function to generate Google Calendar URL
@@ -182,7 +183,7 @@ function addAppleCalendar() {
 function openGoogleMaps() {
     const latitude = 3.1499222;  // Example latitude
     const longitude = 101.6944619;  // Example longitude
-    const googleMapsUrl = `https://www.google.com/maps/dir/2.9660464,101.8159518/Dewan+Bahasa+dan+Pustaka,+Jalan+Dewan+Bahasa,+Bukit+Petaling,+Kuala+Lumpur,+Federal+Territory+of+Kuala+Lumpur/@3.0476347,101.6831111,12z/data=!3m1!4b1!4m10!4m9!1m1!4e1!1m5!1m1!1s0x31cc49defb217ca9:0x6fb6f14a29cf56d5!2m2!1d101.7036715!2d3.1343933!3e0?entry=ttu&g_ep=EgoyMDI1MDYxMS4wIKXMDSoASAFQAw%3D%3Dhttps://www.google.com/maps/place/Dewan+Bahasa+dan+Pustaka/@3.1342416,101.7009632,17z/data=!3m1!4b1!4m6!3m5!1s0x31cc49defb217ca9:0x6fb6f14a29cf56d5!8m2!3d3.1342362!4d101.7035381!16s%2Fg%2F1thgdj5h?entry=ttu&g_ep=EgoyMDI1MDYxMS4wIKXMDSoASAFQAw%3D%3D`;
+    const googleMapsUrl = `https://www.google.com/maps/place/Dewan+Bahasa+dan+Pustaka/@3.1342362,101.7035381,17z/data=!3m1!4b1!4m6!3m5!1s0x31cc49defb217ca9:0x6fb6f14a29cf56d5!8m2!3d3.1342362!4d101.7035381!16s%2Fg%2F1thgdj5h?entry=ttu&g_ep=EgoyMDI1MDcwOS4wIKXMDSoASAFQAw%3D%3D`;
 
     window.open(googleMapsUrl, "_blank");  // Open in a new tab
 }
@@ -190,8 +191,7 @@ function openGoogleMaps() {
 function openWaze() {
     const latitude = 3.1575;  // Example latitude
     const longitude = 101.7116;  // Example longitude
-    //const wazeUrl = `https://waze.com/ul?ll=${latitude},${longitude}&navigate=yes`;
-    const wazeUrl = `waze://?ll=${latitude},${longitude}&navigate=yes`
+    const wazeUrl = `https://www.waze.com/live-map/directions?to=ll.3.134387%2C101.702907`;
 
     window.open(wazeUrl, "_blank");  // Open in a new tab
 }
@@ -204,7 +204,7 @@ function openWaze() {
     Contact
   ======================================================= */
 function openWhatsApp(phoneNumber) {
-    const message = "https://kad-jemputan-kahwin.vercel.app/\n\nHello, maaf menggangu. Saya ingin bertanyakan sesuatu berkenaan majlis perkahwinan ini.";
+    const message = "\n\nAssalamualaikum, maaf menggangu. Saya ingin bertanyakan sesuatu berkenaan majlis perkahwinan Nuraisyah & Farhan ini.";
     const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, "_blank");  // Opens WhatsApp in a new tab
 }
@@ -377,44 +377,72 @@ const kehadiranBtn = document.getElementById("kehadiran-btn");
 /** =====================================================
  *  Handle Form
   ======================================================= */
-// function submitUcapan() {
-//     document.getElementById("form-ucapan").submit();
-// }
 document.getElementById("form-ucapan").addEventListener("submit", function (event) {
-    event.preventDefault(); // Prevent the default form submission
+    event.preventDefault();
 
-    const form = document.getElementById("form-ucapan");
-    const formData = new FormData(form); // Collect the form data
-    const actionUrl = form.action; // Get the form's target URL
+    const name = document.querySelector('input[name="name"]').value;
+    const message = document.querySelector('textarea[name="message"]').value;
 
-    fetch(actionUrl, {
-        method: "POST", // Use the POST method to submit data
-        body: formData, // Attach the FormData object
-    })
-    .then(response => {
-        if (response.ok) {
-            return response.text(); // Process the response as text
-        } else {
-            throw new Error("Form submission failed"); // Handle errors
-        }
-    })
-    .then(result => {
-        // Display the success message in the success-menu
+    const formData = new FormData();
+    formData.append("entry.217515546", name); // Your name entry
+    formData.append("entry.2606285", message); // Your message entry
+
+    fetch("https://docs.google.com/forms/d/e/1FAIpQLSea_JVA9rItxqnR0PSM0JXCRijCJlvHWt26WZo6OyO_6TIKWQ/formResponse", {
+        method: "POST",
+        mode: "no-cors",
+        body: formData
+    }).then(() => {
         const successMenu = document.getElementById("success-menu");
         successMenu.innerHTML = "<div class='success-message'><i class='bx bx-check'></i><p>Mesej anda berjaya dihantar!</p></div>";
-        successMenu.classList.add("open"); // Open the success menu
+        successMenu.style.display = "block";
 
-        // Close the ucapan menu after successful submission
-        closeMenu('ucapan-menu');
+        document.getElementById("form-ucapan").reset();
 
-        // Optionally reset the form
-        form.reset();
-    })
-    .catch(error => {
-        console.error("Error:", error); // Log any errors
+        setTimeout(() => {
+            loadWishes(); // Reload updated wishes after delay
+        }, 1500);
+    }).catch(error => {
+        console.error("Submission Error:", error);
     });
 });
 
+// Function to load submitted wishes from Google Sheet
+function loadWishes() {
+    fetch("https://script.google.com/macros/s/AKfycbzQzclascH_e_KRUaBAEbBsjR36AxmQIGj7wG5XS49qlVV6X13Zwhh-1JaNfiXgA4w/exec")
+        .then(response => response.json())
+        .then(data => {
+            const container = document.querySelector(".container-message .content");
+            container.innerHTML = ""; // Clear existing wishes
+
+            // Take last 10 entries only, then reverse to show newest first
+            data.slice(-10).reverse().forEach(item => {
+                const name = item.name?.trim() || "Anonymous";
+                const message = item.message?.trim();
+                
+                if (name && message) {
+                    const wishHTML = `
+                        <p class="name">${name}</p>
+                        <p class="message">${message}</p>
+                    `;
+
+                    const wrapper = document.createElement("div");
+                    wrapper.classList.add("single-wish");
+                    wrapper.innerHTML = wishHTML;
+
+                    container.appendChild(wrapper);
+                }
+            });
+        })
+        .catch(error => {
+            console.error("Failed to load wishes:", error);
+        });
+}
+
+
+
+
+// Load wishes on page load
+window.onload = loadWishes;
 
 
 
@@ -424,10 +452,13 @@ document.getElementById("form-ucapan").addEventListener("submit", function (even
 const formUrl = "https://docs.google.com/forms/d/e/1FAIpQLSeU9Eo5uP4-T1nJHxRyYkxx9M-nVehVd5rB_vFqmwvQoJGV0g/formResponse";
 const rsvpEntryId = "entry.2146395516";
 const nameEntryId = "entry.1329204581";
+const jumlahEntryId = "entry.124023272";
 
 function openNameModal() {
   document.getElementById("name-input").value = "";
+  document.getElementById("jumlah-input").value = "";
   document.getElementById("name-error").textContent = "";
+  document.getElementById("jumlah-error").textContent = "";
   document.getElementById("name-modal").style.display = "flex";
 }
 
@@ -435,13 +466,16 @@ function closeNameModal() {
   document.getElementById("name-modal").style.display = "none";
 }
 
-function submitRSVP(choice, name, successMessage, iconClass, closeMenuId) {
+function submitRSVP(choice, name, successMessage, iconClass, closeMenuId, jumlah) {
   const formData = new FormData();
   formData.append(rsvpEntryId, choice);
 
-  // Only append name if provided
   if (name) {
     formData.append(nameEntryId, name);
+  }
+
+  if (jumlah) {
+    formData.append(jumlahEntryId, jumlah);
   }
 
   fetch(formUrl, {
@@ -457,16 +491,17 @@ function submitRSVP(choice, name, successMessage, iconClass, closeMenuId) {
     localStorage.setItem("rsvpStatus", choice);
     if (name) localStorage.setItem("rsvpName", name);
     else localStorage.removeItem("rsvpName");
+    if (jumlah) localStorage.setItem("rsvpJumlah", jumlah);
     closeNameModal();
   }).catch(err => {
     console.error("RSVP submission failed:", err);
     if (name) {
-      document.getElementById("name-error").textContent = "Gagal mengirim RSVP.";
+      document.getElementById("name-error").textContent = "Tidak Boleh RSVP.";
     } else {
-      alert("Gagal mengirim RSVP.");
+      alert("Tidak Boleh RSVP.");
     }
   });
-};
+}
 
 document.getElementById("btn-hadir").onclick = () => {
   openNameModal();
@@ -481,16 +516,31 @@ document.getElementById("btn-tidak-hadir").onclick = () => {
 
 document.getElementById("name-submit").onclick = () => {
   const name = document.getElementById("name-input").value.trim();
+  const jumlah = document.getElementById("jumlah-input").value.trim();
+
+  let isValid = true;
+
   if (!name) {
     document.getElementById("name-error").textContent = "Nama diperlukan.";
-    return;
+    isValid = false;
+  } else {
+    document.getElementById("name-error").textContent = "";
   }
 
+  if (!jumlah || isNaN(jumlah) || parseInt(jumlah) < 1) {
+    document.getElementById("jumlah-error").textContent = "Jumlah sah diperlukan.";
+    isValid = false;
+  } else {
+    document.getElementById("jumlah-error").textContent = "";
+  }
+
+  if (!isValid) return;
+
   const choice = "Hadir";
-  const successMsg = `Terima Kasih . Kami menantikan kedatangan Anda, ${name}!`;
+  const successMsg = `Terima Kasih. Kami menantikan kedatangan Anda (${jumlah} orang), ${name}!`;
   const icon = 'bx bxs-wink-smile';
 
-  submitRSVP(choice, name, successMsg, icon, 'rsvp-menu');
+  submitRSVP(choice, name, successMsg, icon, 'rsvp-menu', jumlah);
 };
 
 document.getElementById("name-cancel").onclick = closeNameModal;
@@ -498,12 +548,13 @@ document.getElementById("name-cancel").onclick = closeNameModal;
 document.addEventListener("DOMContentLoaded", () => {
   const status = localStorage.getItem("rsvpStatus");
   const name = localStorage.getItem("rsvpName");
+  const jumlah = localStorage.getItem("rsvpJumlah");
 
   if (status) {
     let msg = "";
     let icon = "";
     if (status === "Hadir" && name) {
-      msg = `Anda (${name}) telah RSVP: Hadir`;
+      msg = `Anda (${name}) telah RSVP: Hadir (${jumlah || 1} orang)`;
       icon = 'bx bxs-wink-smile';
     } else if (status === "Tidak Hadir") {
       msg = "Anda telah RSVP: Tidak Hadir";
@@ -512,7 +563,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const el = document.getElementById("success-menu");
     el.innerHTML = `<div class='success-message'><i class='${icon}'></i><p>${msg}</p></div>`;
     el.classList.add("open");
+
+    setTimeout(() => {
+    el.classList.remove("open");
+    el.innerHTML = "";
+    }, addGoogleCalendar);
   }
+
+
+
 });
 
 

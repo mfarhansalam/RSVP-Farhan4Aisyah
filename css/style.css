@@ -1200,28 +1200,28 @@ section {
 .modal-overlay {
   display: none;
   position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
   z-index: 9999;
-  left: 0; top: 0;
-  width: 100%; height: 100%;
-  background: rgba(0,0,0,0.6);
   justify-content: center;
   align-items: center;
 }
 
 .modal-box {
   background: #fff;
-  padding: 20px;
-  border-radius: 10px;
-  max-width: 320px;
+  border-radius: 16px;
+  padding: 24px;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
   text-align: center;
-  box-shadow: 0 0 10px rgba(0,0,0,0.3);
 }
 
 .modal-box input {
   width: 100%;
   padding: 8px;
   margin-top: 10px;
-  font-size: 1em;
+  font-size: 1rem;
 }
 
 .modal-buttons {
@@ -1232,6 +1232,186 @@ section {
 
 .error-message {
   color: red;
-  font-size: 0.9em;
-  margin-top: 5px;
+  font-size: 0.875rem;
+  margin-top: 4px;
+}
+
+.btn {
+  padding: 0.5rem 1.2rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.btn span {
+  margin-left: 6px;
+}
+
+.btn-success {
+  background-color: #28a745;
+  color: white;
+}
+
+.btn-danger {
+  background-color: #dc3545;
+  color: white;
+}
+
+.btn-primary {
+  background-color: #007bff;
+  color: white;
+}
+
+.btn-secondary {
+  background-color: #6c757d;
+  color: white;
+}
+
+.rsvp h1 {
+  margin-bottom: 1rem;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.d-flex {
+  display: flex;
+}
+
+.justify-content-center {
+  justify-content: center;
+}
+
+.justify-content-between {
+  justify-content: space-between;
+}
+
+.gap-3 {
+  gap: 1rem;
+}
+
+.mb-3 {
+  margin-bottom: 1rem;
+}
+
+.form-control {
+  width: 100%;
+  padding: 0.5rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+/*============================================================================================
+   watermak
+============================================================================================*/
+
+.beri-ucapan-button {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
+  position: relative;
+}
+
+.beri-ucapan-button button {
+  flex: 0 0 auto;
+}
+
+.watermark-below {
+  width: 100%;
+  text-align: center;
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: rgba(0, 0, 0, 0.35);
+  font-style: italic;
+  font-family: 'Playfair Display', serif;
+  letter-spacing: 0.4px;
+  user-select: none;
+}
+
+
+
+/*============================================================================================
+   wish list
+============================================================================================*/
+#wish-container {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+}
+
+.wish-card {
+    background: #fffdf7;
+    border-left: 4px solid #ffcc00;
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    font-family: 'Segoe UI', sans-serif;
+    transition: all 0.3s ease;
+}
+
+.wish-card:hover {
+    background: #fff9e6;
+}
+
+.wish-name {
+    font-weight: bold;
+    color: #888;
+    margin-bottom: 8px;
+    font-size: 14px;
+    text-align: left;
+}
+
+.wish-name strong {
+    color: #444;
+}
+
+.wish-message {
+    font-size: 16px;
+    color: #333;
+    white-space: pre-wrap;
+    line-height: 1.5;
+}
+
+
+/*============================================================================================
+   success menu
+============================================================================================*/
+
+#success-menu {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  padding: 16px 24px;
+  max-width: 90%;
+  width: fit-content;
+  text-align: center;
+  font-size: 1rem;
+  color: #2e7d32;
+  background-color: #e8f5e9;
+  border: 1px solid #c8e6c9;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+#success-menu.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.success-message i {
+  font-size: 1.4rem;
+  margin-right: 8px;
+  vertical-align: middle;
 }

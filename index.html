@@ -8,6 +8,8 @@
     <link rel="stylesheet" href="./css/style.css">
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400&display=swap" rel="stylesheet">
+
     <title>Farhan dan Nuraisyah</title>
 </head>
 
@@ -117,18 +119,18 @@
                 <p class="title">aturcara majlis</p>
                 <div class="one">
                     <p>Kehadiran Tetamu</p>
-                    <p>11:30 Pagi</p>
+                    <p>11:00 Pagi</p>
                 </div>
                 <div class="two">
                     <p>Ketibaan Pengantin</p>
-                    <p>1:00 Petang</p>
+                    <p>12:30 Petang</p>
                 </div>
                 <div class="three">
                     <p>Makan Beradab</p>
-                    <p>1:30 Petang</p>
+                    <p>1:00 Petang</p>
                 </div>
                 <div class="four">
-                    <p>Majlis Bersurai</p>
+                    <p>Majlis Tamat</p>
                     <p>4:00 Petang</p>
                 </div>
             </div>
@@ -155,13 +157,8 @@
             <div class="rsvp">
                 <h2 class="reveal fade-bottom">Ucapan</h2>
                 <div class="container-message reveal fade-bottom">
-                    <!-- Repeatable Message Content -->
-                    <div class="content">
-                        <p class="name">Anonymous</p>
-                        <p class="message">Selamat pengantin baru! Semoga berbahagia hingga ke syurga.</p>
-                    </div>
+                    <div class="content"></div> <!-- JavaScript will inject wishes here -->
                 </div>
-
                 <div class="beri-ucapan-button reveal fade-bottom">
                     <button id="kehadiran-btn">
                         <i class='bx bxs-check-square'></i>
@@ -171,9 +168,12 @@
                         <i class='bx bxs-pen'></i>
                         <span>Berikan Ucapan</span>
                     </button>
+                    <p></p>
+                    <div class="watermark-below">crafted with ♥ by FarhanSalam</div>
                 </div>
             </div>
         </section>
+        <div id="success-menu" class="success-container"></div>
 
         <!-- Footer Menu -->
         <section class="footer">
@@ -258,15 +258,25 @@
         <!-- RSVP Name Modal -->
     <div id="name-modal" class="modal-overlay">
     <div class="modal-box">
-        <h3>Masukkan Nama Anda</h3>
-        <input type="text" id="name-input" placeholder="Nama Panggilan">
+        <h4 class="text-center mb-3">Masukkan Nama & Jumlah Kehadiran</h4>
+
+        <div class="mb-3">
+        <input type="text" id="name-input" class="form-control" placeholder="Nama Panggilan">
         <div id="name-error" class="error-message"></div>
-        <div class="modal-buttons">
-        <button id="name-submit">Hantar</button>
-        <button id="name-cancel">Batal</button>
+        </div>
+
+        <div class="mb-3">
+        <input type="number" id="jumlah-input" class="form-control" placeholder="Jumlah Kehadiran (cth: 2)" min="1">
+        <div id="jumlah-error" class="error-message"></div>
+        </div>
+
+        <div class="d-flex justify-content-between" >
+        <button id="name-submit" class="btn btn-primary">Hantar</button>
+        <button id="name-cancel" class="btn btn-secondary">Batal</button>
         </div>
     </div>
     </div>
+
 
 
     <div id="contact-menu" class="toggle-menu">
@@ -282,21 +292,34 @@
                         </div>
                     </div>
                     <div class="second-section">
-                        <button onclick="makePhoneCall('+60123456789')"><i class='bx bx-phone'></i></button>
-                        <button onclick="openWhatsApp('+60123456789')"><i class='bx bxl-whatsapp'></i></button>
+                        <button onclick="makePhoneCall('+60192127015')"><i class='bx bx-phone'></i></button>
+                        <button onclick="openWhatsApp('+60192127015')"><i class='bx bxl-whatsapp'></i></button>
                     </div>
                 </div>
                 <div class="person">
                     <div class="first-section">
                         <i class='bx bxs-user-circle'></i>
                         <div class="name">
-                            <span>Hjh Raja Bi</span>
-                            <span>Ibu Pengantin Perempuan</span>
+                            <span>Nuraini Ibrahim</span>
+                            <span>Kakak Pengantin Perempuan</span>
                         </div>
                     </div>
                     <div class="second-section">
-                        <button onclick="makePhoneCall('+60123456789')"><i class='bx bx-phone'></i></button>
-                        <button onclick="openWhatsApp('+60123456789')"><i class='bx bxl-whatsapp'></i></button>
+                        <button onclick="makePhoneCall('+60162715881')"><i class='bx bx-phone'></i></button>
+                        <button onclick="openWhatsApp('+60162715881')"><i class='bx bxl-whatsapp'></i></button>
+                    </div>
+                </div>
+                <div class="person">
+                    <div class="first-section">
+                        <i class='bx bxs-user-circle'></i>
+                        <div class="name">
+                            <span>Shahrulnizam Ibrahim</span>
+                            <span>Abang Pengantin Perempuan</span>
+                        </div>
+                    </div>
+                    <div class="second-section">
+                        <button onclick="makePhoneCall('+60132733952')"><i class='bx bx-phone'></i></button>
+                        <button onclick="openWhatsApp('+60132733952')"><i class='bx bxl-whatsapp'></i></button>
                     </div>
                 </div>
             </div>
@@ -306,29 +329,30 @@
     <div id="ucapan-menu" class="toggle-menu">
         <div class="ucapan-tetamu">
             <h1>Sampaikan Ucapan</h1>
-            <form id="form-ucapan" class="form-ucapan" action="insert_message.php" method="POST">
+            <form id="form-ucapan" class="form-ucapan">
                 <label for="name">Nama Anda</label>
                 <input type="text" name="name" placeholder="Uzumaki Naruto" required>
 
                 <label for="ucapan">Ucapan</label>
-                <textarea name="message" id="ucapan" cols="30" rows="10" placeholder="Selamat pengantin baru..."
-                    required></textarea>
+                <textarea name="message" id="ucapan" cols="30" rows="10" placeholder="Selamat pengantin baru..." required></textarea>
 
                 <div class="button">
                     <button type="submit" class="hantar" id="hantar">
                         <i class='bx bxs-paper-plane'></i>
                         <span>Hantar</span>
                     </button>
-                    <button class="tutup">
+                    <button type="button" class="tutup" onclick="closeMenu('ucapan-menu')">
                         <i class='bx bx-x'></i>
                         <span>Tutup</span>
                     </button>
                 </div>
             </form>
+            <div id="success-menu" style="display:none;"></div>
         </div>
     </div>
 
-    <div id="success-menu" class="toggle-menu"></div>
+   
+
 
     <!-- JS Vendor -->
     <script src="https://unpkg.com/boxicons@2.1.4/dist/boxicons.js"></script>
@@ -336,6 +360,9 @@
 
     <!-- Custom JS -->
     <script src="./js/main.js"></script>
+
+    
+
 </body>
 
 </html>
