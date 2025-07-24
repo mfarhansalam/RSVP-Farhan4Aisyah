@@ -392,12 +392,9 @@ document.getElementById("form-ucapan").addEventListener("submit", function (even
         mode: "no-cors",
         body: formData
     }).then(() => {
-        const successMenu = document.getElementById("success-menu");
-        successMenu.innerHTML = "<div class='success-message'><i class='bx bx-check'></i><p>Mesej anda berjaya dihantar!</p></div>";
-        successMenu.style.display = "block";
-
+        showSuccessAlert("Terima Kasih Atas Ucapan ❤️");
         document.getElementById("form-ucapan").reset();
-
+        closeMenu('ucapan-menu');
         setTimeout(() => {
             loadWishes(); // Reload updated wishes after delay
         }, 1500);
@@ -405,6 +402,38 @@ document.getElementById("form-ucapan").addEventListener("submit", function (even
         console.error("Submission Error:", error);
     });
 });
+function showSuccessAlert(message = "Berjaya!") {
+    const alertBox = document.createElement("div");
+    alertBox.textContent = message;
+
+    // Style it
+    alertBox.style.position = "fixed";
+    alertBox.style.top = "50%";
+    alertBox.style.left = "50%";
+    alertBox.style.transform = "translate(-50%, -50%)";
+    alertBox.style.backgroundColor = "#4CAF50"; // Green
+    alertBox.style.color = "white";
+    alertBox.style.padding = "16px 30px";
+    alertBox.style.borderRadius = "8px";
+    alertBox.style.boxShadow = "0 4px 12px rgba(0, 0, 0, 0.3)";
+    alertBox.style.zIndex = "10000";
+    alertBox.style.opacity = "1";
+    alertBox.style.fontSize = "18px";
+    alertBox.style.fontWeight = "600";
+    alertBox.style.textAlign = "center";
+    alertBox.style.maxWidth = "80%";
+    alertBox.style.wordWrap = "break-word";
+    alertBox.style.transition = "opacity 0.5s ease";
+
+    document.body.appendChild(alertBox);
+
+    // Fade out after 3 seconds
+    setTimeout(() => {
+        alertBox.style.opacity = "0";
+        setTimeout(() => alertBox.remove(), 500);
+    }, 3000);
+}
+
 
 // Function to load submitted wishes from Google Sheet
 function loadWishes() {
@@ -416,10 +445,10 @@ function loadWishes() {
 
             // Take last 10 entries only, then reverse to show newest first
             data.slice(-10).reverse().forEach(item => {
-                const name = item.name?.trim() || "Anonymous";
-                const message = item.message?.trim();
-                
-                if (name && message) {
+                const name = typeof item.name === "string" ? item.name.trim() : "Anonymous";
+                const message = typeof item.message === "string" ? item.message.trim() : String(item.message || "").trim();
+
+                if (message) {
                     const wishHTML = `
                         <p class="name">${name}</p>
                         <p class="message">${message}</p>
@@ -432,6 +461,7 @@ function loadWishes() {
                     container.appendChild(wrapper);
                 }
             });
+
         })
         .catch(error => {
             console.error("Failed to load wishes:", error);
